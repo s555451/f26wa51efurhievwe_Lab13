@@ -1,24 +1,13 @@
-
 const express = require('express');
-
 const router = express.Router();
+const apiController = require('../controllers/api');
+const mydataController = require('../controllers/mydata');
 
-// Require controllers
-const api_controller = require('../controllers/api');
-const mydata_controller = require('../controllers/mydata');
-
-// API specification
-router.get('/', api_controller.api);
-
-// Get all Mydata records
-router.get('/mydatas', mydata_controller.mydata_list);
-
-// Create a Mydata record
-router.post('/mydatas', mydata_controller.mydata_create_post);
-// Get one Mydata record
-router.get('/mydatas/:id', mydata_controller.mydata_detail);
-
-// Update one Mydata record
-router.put('/mydatas/:id', mydata_controller.mydata_update_put);
+router.get('/', apiController.api);
+router.get('/mydatas', mydataController.mydata_list);
+router.post('/mydatas', mydataController.mydata_create_post);
+router.get('/mydatas/:id', mydataController.mydata_detail);
+router.put('/mydatas/:id', mydataController.mydata_update_put);
+router.delete('/mydatas/:id', mydataController.mydata_delete);
 
 module.exports = router;

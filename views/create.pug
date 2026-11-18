@@ -1,20 +1,14 @@
 extends layout
 
 block content
-  h1= title
-  form(method='POST', action='/mydata/create')
-    p
+  .form-card
+    h1= title
+    form(method='POST', action='/mydata/create')
       label(for='name') Name
-      br
-      input#name(type='text', name='name', required)
-    p
+      input#name(type='text', name='name', maxlength='100', required)
       label(for='category') Category
-      br
-      input#category(type='text', name='category', required)
-    p
+      input#category(type='text', name='category', maxlength='100', required)
       label(for='description') Description
-      br
-      textarea#description(name='description', rows='4', cols='40', required)
-    button(type='submit') Create
-  p
-    a(href='/mydata') Back to Show All
+      textarea#description(name='description', rows='4', maxlength='1000', required)
+      button(type='submit') Create Record
+    a.back-link(href='/mydata') Back to Collection

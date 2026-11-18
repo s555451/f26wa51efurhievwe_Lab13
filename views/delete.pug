@@ -1,0 +1,26 @@
+extends layout
+
+block content
+  .form-card
+    h1= title
+    p Review this record before deleting it.
+    dl.record-details
+      dt Record ID
+      dd= item._id
+      dt Name
+      dd= item.name
+      dt Category
+      dd= item.category
+      dt Description
+      dd= item.description
+    button#deleteButton.danger(type='button') Delete This Record
+    a.button.secondary(href='/mydata') Cancel
+    p#status(role='status')
+  script.
+    document.getElementById('deleteButton').addEventListener('click', async () => {
+      if (!window.confirm('Are you sure you want to delete this record?')) return;
+      const response = await fetch('/resource/mydatas/' + encodeURIComponent('#{item._id}'), { method: 'DELETE' });
+      const result = await response.json();
+      document.getElementById('status').textContent = response.ok ? 'Record deleted successfully.' : (result.error || 'Delete failed.');
+      if (response.ok) setTimeout(() => window.location.href = '/mydata', 700);
+    });

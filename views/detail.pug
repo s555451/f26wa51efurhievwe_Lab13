@@ -1,0 +1,18 @@
+extends layout
+
+block content
+  .form-card
+    h1= title
+    dl.record-details
+      dt Record ID
+      dd= item._id
+      dt Name
+      dd= item.name
+      dt Category
+      dd= item.category
+      dt Description
+      dd= item.description
+    .actions
+      a.button(href=`/mydata/update?id=${item._id}`) Update
+      a.button.danger(href=`/mydata/delete?id=${item._id}`) Delete
+      a.button.secondary(href='/mydata') Back to Collection

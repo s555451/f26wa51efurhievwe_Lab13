@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  .form-card
+    h1= title
+    p Record ID: #{item._id}
+    form#updateForm
+      label(for='name') Name
+      input#name(type='text', name='name', value=item.name, maxlength='100', required)
+      label(for='category') Category
+      input#category(type='text', name='category', value=item.category, maxlength='100', required)
+      label(for='description') Description
+      textarea#description(name='description', rows='4', maxlength='1000', required)= item.description
+      button(type='submit') Save Changes
+      p#status(role='status')
+    a.back-link(href='/mydata') Cancel and return
+  script.
+    document.getElementById('updateForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(event.target).entries());
+      const response = await fetch('/resource/mydatas/' + encodeURIComponent('#{item._id}'), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values)
+      });
+      const result = await response.json();
+      document.getElementById('status').textContent = response.ok ? 'Record updated successfully.' : (result.error || 'Update failed.');
+      if (response.ok) setTimeout(() => window.location.href = '/mydata/detail?id=#{item._id}', 700);
+    });

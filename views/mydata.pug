@@ -1,28 +1,32 @@
 extends layout
 
 block content
-  h1= title
-  p This page displays records stored in the MongoDB Atlas collection.
-  p
-    a(href='/mydata/create') Create a New Record
-    |  | 
-    a(href='/resource') View API Specification
-    |  | 
-    a(href='/resource/mydatas') View Collection JSON
+  .page-header
+    h1= title
+    p Browse and manage the records stored in MongoDB Atlas.
+    a.button(href='/mydata/create') Create New Record
+    a.button.secondary(href='/resource') API Specification
+    a.button.secondary(href='/resource/mydatas') View JSON API
   if message
-    p(style='color: green; font-weight: bold')= message
+    p.notice= message
   if items.length
-    table(border='1', cellpadding='8', cellspacing='0')
-      thead
-        tr
-          th Name
-          th Category
-          th Description
-      tbody
-        each item in items
+    .table-wrap
+      table
+        thead
           tr
-            td= item.name
-            td= item.category
-            td= item.description
+            th Name
+            th Category
+            th Description
+            th Actions
+        tbody
+          each item in items
+            tr
+              td= item.name
+              td= item.category
+              td= item.description
+              td.actions
+                a(href=`/mydata/detail?id=${item._id}`) Detail
+                a(href=`/mydata/update?id=${item._id}`) Update
+                a(href=`/mydata/delete?id=${item._id}`) Delete
   else
-    p No records found. Add a new record.
+    p.empty No records found. Create your first record.
