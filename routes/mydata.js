@@ -3,6 +3,15 @@ const router = express.Router();
 const Mydata = require('../models/mydata');
 const mydataController = require('../controllers/mydata');
 
+// Check if user is authenticated
+const secured = (req, res, next) => {
+  if (req.user) {
+    return next();
+  }
+  res.redirect('/login');
+};
+
+
 // Collection listing page.
 router.get('/', async function (req, res, next) {
   try {
@@ -15,11 +24,11 @@ router.get('/', async function (req, res, next) {
   } catch (err) { next(err); }
 });
 
-router.get('/create', function (req, res) {
+router.get('/create', secured, function (req, res) {
   res.render('create', { title: 'Create a New Record' });
 });
 
-router.post('/create', async function (req, res, next) {
+router.post('/create', secured, async function (req, res, next) {
   try {
     await Mydata.create({
       name: req.body.name,
@@ -32,7 +41,7 @@ router.post('/create', async function (req, res, next) {
 
 // Detail, update, and delete views use an ID query parameter.
 router.get('/detail', mydataController.mydata_detail_page);
-router.get('/update', mydataController.mydata_update_page);
-router.get('/delete', mydataController.mydata_delete_page);
+router.get('/update', secured, mydataController.mydata_update_page);
+router.get('/delete', secured, mydataController.mydata_delete_page);
 
 module.exports = router;
